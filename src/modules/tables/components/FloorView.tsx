@@ -6,7 +6,14 @@ import { api } from "@/lib/client-api";
 import { formatElapsed, guests } from "@/lib/format";
 import { useToast } from "@/components/Toast";
 import { TableCard } from "./TableCard";
-import { IndoorPanorama } from "./IndoorPanorama";
+import { DiningPanorama, type PanoramaPhoto } from "./DiningPanorama";
+
+/** Photo, 360° settings and a short tagline for each dining area (photo credits: public/images/CREDITS.md). */
+const SECTION_LOOK: Record<string, { photo: PanoramaPhoto; eyebrow: string }> = {
+  indoor: { photo: { src: "/images/dining-indoor.jpg", aspect: 1920 / 1440, panels: 8 }, eyebrow: "Main dining hall" },
+  patio: { photo: { src: "/images/dining-patio.jpg", aspect: 1920 / 1280, panels: 8 }, eyebrow: "Open-air terrace" },
+  private: { photo: { src: "/images/dining-private.jpg", aspect: 1920 / 1280, panels: 8 }, eyebrow: "Reserved for occasions" },
+};
 import { TableActionSheet } from "./TableActionSheet";
 import { MergeSheet } from "./MergeSheet";
 import { useFloorState, useNow } from "./useFloorState";
@@ -193,21 +200,28 @@ export function FloorView() {
       {visibleSections.map((section) => {
         const tables = floor.tables.filter((t) => t.sectionId === section.id);
         const seenGroups = new Set<number>();
-        const isIndoor = section.id === "indoor";
-        // Hovering (or focusing) an Indoor card turns the 360° view to face that table.
-        const hover = isIndoor ? (t: DiningTable) => setPanoFocus({ id: t.id, n: Date.now() }) : undefined;
+        const look = SECTION_LOOK[section.id];
+        // Hovering (or focusing) a card turns that section's 360° view to face the table.
+        const hover = look ? (t: DiningTable) => setPanoFocus({ id: t.id, n: Date.now() }) : undefined;
         return (
-          <section key={section.id} className={`floor-section section-${section.id}`}>
+          <section
+            key={section.id}
+            className={`floor-section section-${section.id} ${look ? "has-photo" : ""}`}
+            style={look ? ({ "--section-photo": `url(${look.photo.src})` } as React.CSSProperties) : undefined}
+          >
+            {look && <div className="section-eyebrow">{look.eyebrow}</div>}
             <h2 className="section-title">
               {section.name}
               <span className="section-sub">
                 {tables.length} tables · {tables.filter((t) => t.status === "free").length} free
               </span>
             </h2>
-            {isIndoor && (
-              <IndoorPanorama
+            {look && (
+              <DiningPanorama
+                photo={look.photo}
+                areaName={section.name}
                 tables={tables}
-                focus={panoFocus}
+                focus={panoFocus && tables.some((t) => t.id === panoFocus.id) ? panoFocus : null}
                 selectedIds={mergeMode ? selectedIds : []}
                 onTableTap={onTableTap}
               />

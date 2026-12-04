@@ -5,26 +5,26 @@
    ===================================================================== */
 
 /* ---------------------------------------------------------------- Indoor section on the restaurant photo */
-.floor-section.section-indoor {
+.floor-section.has-photo {
   position: relative; isolation: isolate; overflow: hidden;
   padding: 22px; border-radius: 26px; box-shadow: var(--shadow-lift);
 }
-.floor-section.section-indoor::before,
-.floor-section.section-indoor::after { content: ""; position: absolute; inset: 0; z-index: -1; }
-.floor-section.section-indoor::before {
+.floor-section.has-photo::before,
+.floor-section.has-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.floor-section.has-photo::before {
   inset: -30px;
-  background: url("/images/indoor.png") center 62% / cover no-repeat;
+  background: var(--section-photo) center 55% / cover no-repeat;
   filter: blur(3px) saturate(1.1);
   animation: slowDrift 26s ease-in-out infinite alternate;
 }
-.floor-section.section-indoor::after {
+.floor-section.has-photo::after {
   background:
     radial-gradient(ellipse at 50% 0%, rgba(255, 190, 110, 0.18), transparent 60%),
     linear-gradient(180deg, rgba(12, 18, 15, 0.72) 0%, rgba(12, 18, 15, 0.86) 100%);
 }
-.section-indoor .section-title { color: #fbf3e6; }
-.section-indoor .section-sub { color: rgba(251, 243, 230, 0.75); }
-.section-indoor .merged-group { background: rgba(255, 247, 227, 0.94); }
+.has-photo .section-title { color: #fbf3e6; }
+.has-photo .section-sub { color: rgba(251, 243, 230, 0.75); }
+.has-photo .merged-group { background: rgba(255, 247, 227, 0.94); }
 
 @keyframes slowDrift {
   from { transform: scale(1.04) translate3d(-8px, 0, 0); }
@@ -114,7 +114,7 @@
   .pano-hint { display: none; }
   .pano-facing { font-size: 13px; padding-left: 12px; }
   .pano-arrow { width: 48px; height: 48px; font-size: 28px; }
-  .floor-section.section-indoor { padding: 14px; }
+  .floor-section.has-photo { padding: 14px; }
 }
 
 /* ---------------------------------------------------------------- shared keyframes */

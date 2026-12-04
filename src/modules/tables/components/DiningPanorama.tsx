@@ -4,37 +4,47 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { STATUS_LABEL, type DiningTable } from "../types";
 
 /*
- * A 360° "look around" view of the Indoor dining room.
+ * A 360° "look around" view of one dining area (Indoor, Patio, Private Dining).
  *
- * The photo is repeated around the inside of a 3D cylinder (alternate copies
- * are mirrored so the joins line up), and the camera sits in the middle. Each
- * Indoor table gets a pin on the wall, coloured by its status.
+ * The section's photo is repeated around the inside of a 3D cylinder
+ * (alternate copies are mirrored so the joins line up), and the camera sits in
+ * the middle. Each table in the section gets a pin, coloured by its status.
  *
  * Turn the view by: dragging, scrolling the page, moving the mouse to the left
  * or right edge, or the arrow buttons. It also drifts slowly when idle.
  * Hovering a table card on the floor turns the view to face that table.
  */
 
-const PHOTO = "/images/indoor.png";
-const PHOTO_ASPECT = 415 / 739; // width / height of the photo
-const PANELS = 16; // copies of the photo around the circle
-const STEP = 360 / PANELS;
+export interface PanoramaPhoto {
+  src: string;
+  /** width / height of the photo */
+  aspect: number;
+  /** copies around the circle (even number): wider photos need fewer */
+  panels: number;
+}
+
 const AUTO_SPEED = 5; // degrees per second when idle
 const IDLE_MS = 2500;
 
 const norm = (deg: number) => ((((deg + 180) % 360) + 360) % 360) - 180;
 
-export function IndoorPanorama({
+export function DiningPanorama({
+  photo,
+  areaName,
   tables,
   focus,
   selectedIds = [],
   onTableTap,
 }: {
+  photo: PanoramaPhoto;
+  areaName: string;
   tables: DiningTable[];
   focus: { id: number; n: number } | null;
   selectedIds?: number[];
   onTableTap: (t: DiningTable) => void;
 }) {
+  const PANELS = photo.panels;
+  const STEP = 360 / PANELS;
   const viewerRef = useRef<HTMLDivElement>(null);
   const cylRef = useRef<HTMLDivElement>(null);
   const angle = useRef(0);
@@ -50,7 +60,7 @@ export function IndoorPanorama({
 
   // Geometry: each photo copy is one flat panel; panels form a cylinder of radius R.
   const H = size.h;
-  const W = H * PHOTO_ASPECT;
+  const W = H * photo.aspect;
   const R = W / 2 / Math.tan(Math.PI / PANELS);
 
   // Pins: one per table, spread evenly around the room.
@@ -122,7 +132,7 @@ export function IndoorPanorama({
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [R]);
+  }, [R, PANELS]);
 
   // Turning the view as the page scrolls (only while the view is on screen).
   useEffect(() => {
@@ -205,7 +215,7 @@ export function IndoorPanorama({
       onPointerCancel={onPointerUp}
       onPointerLeave={onPointerLeave}
       role="region"
-      aria-label="Indoor dining room, 360 degree view"
+      aria-label={`${areaName}, 360 degree view`}
     >
       <div className="pano-cyl" ref={cylRef} style={{ transform: `translateZ(${R}px) rotateY(0deg)` }}>
         {Array.from({ length: PANELS }, (_, i) => (
@@ -220,7 +230,7 @@ export function IndoorPanorama({
               transform: `rotateY(${i * STEP}deg) translateZ(${-R}px)`,
             }}
           >
-            <div className={`pano-photo ${i % 2 ? "mirrored" : ""}`} style={{ backgroundImage: `url(${PHOTO})` }} />
+            <div className={`pano-photo ${i % 2 ? "mirrored" : ""}`} style={{ backgroundImage: `url(${photo.src})` }} />
           </div>
         ))}
 
@@ -230,7 +240,7 @@ export function IndoorPanorama({
             className={`pano-pin status-${t.status} ${t.id === facingId ? "is-facing" : ""} ${
               selectedIds.includes(t.id) ? "is-selected" : ""
             } ${t.groupId ? "is-merged" : ""}`}
-            style={{ transform: `rotateY(${deg}deg) translateZ(${-R + 2}px) translateY(${H * 0.06}px)` }}
+            style={{ transform: `rotateY(${deg}deg) translateZ(${-R + 2}px) translateY(${H * 0.1}px)` }}
             onClick={() => !suppressClick.current && onTableTap(t)}
             aria-label={`Table ${t.number}, ${t.capacity} seats, ${STATUS_LABEL[t.status]}`}
           >
@@ -249,10 +259,10 @@ export function IndoorPanorama({
         <span className="pano-badge">360°</span>
         <span className="pano-hint">Drag, scroll or hover the edges to look around</span>
       </div>
-      <button className="pano-ui pano-arrow left" onClick={() => turn(-STEP * 2)} aria-label="Look left">
+      <button className="pano-ui pano-arrow left" onClick={() => turn(-45)} aria-label="Look left">
         ‹
       </button>
-      <button className="pano-ui pano-arrow right" onClick={() => turn(STEP * 2)} aria-label="Look right">
+      <button className="pano-ui pano-arrow right" onClick={() => turn(45)} aria-label="Look right">
         ›
       </button>
       {facing && (

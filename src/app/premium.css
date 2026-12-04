@@ -1,0 +1,60 @@
+/* =====================================================================
+   Premium finish: photo-backed dining sections with a gold hairline,
+   gold eyebrow labels, richer buttons and a photo card in the sidebar.
+   Loaded last.
+   ===================================================================== */
+
+:root {
+  --gold: #d4a94a;
+  --gold-soft: rgba(212, 169, 74, 0.38);
+}
+
+/* Dining sections on their photos */
+.floor-section.has-photo {
+  margin-bottom: 24px;
+  border-radius: 26px;
+  box-shadow: 0 18px 40px rgba(30, 22, 12, 0.22), inset 0 0 0 1px var(--gold-soft);
+}
+.floor-section.has-photo::after {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(255, 196, 120, 0.22), transparent 55%),
+    linear-gradient(180deg, rgba(14, 18, 15, 0.7) 0%, rgba(14, 18, 15, 0.86) 100%);
+}
+.section-eyebrow {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 4px;
+  color: var(--gold); font-size: 11.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+}
+.section-eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
+.has-photo .section-title { letter-spacing: -0.01em; }
+
+/* 360° viewer framed with the same gold hairline */
+.pano { box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--gold-soft); }
+.pano-badge { background: linear-gradient(135deg, #d9a640, #b9822a); color: #1d150a; box-shadow: 0 4px 12px rgba(185, 130, 42, 0.45); }
+
+/* Table cards sitting on a photo get a soft glass lift */
+.has-photo .table-card { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28); border-color: rgba(255, 255, 255, 0.55); }
+.has-photo .merged-group { border-color: var(--gold); }
+
+/* Richer buttons */
+.btn-primary { background: linear-gradient(135deg, #d4652d 0%, #b2441a 100%); }
+.btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #c55a25 0%, #9e3b16 100%); }
+.btn-dark { background: linear-gradient(135deg, #2a5244 0%, #1a332a 100%); }
+
+/* Sidebar photo card */
+.sb-tip { padding: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.sb-tip-photo {
+  display: block; width: 100%; height: 96px;
+  background: url("/images/dining-indoor.jpg") center 45% / cover no-repeat;
+  box-shadow: inset 0 -30px 30px -10px rgba(0, 0, 0, 0.35);
+}
+.sb-tip-text { display: block; padding: 12px 14px 14px; }
+.sb-tip-title { display: block; color: var(--ink); font-weight: 700; font-size: 13.5px; margin-bottom: 2px; }
+
+/* Reports: day-end total on a subtle photo texture */
+.reports-body .summary-hero {
+  background:
+    linear-gradient(120deg, rgba(26, 51, 42, 0.95) 0%, rgba(26, 51, 42, 0.86) 60%, rgba(26, 51, 42, 0.72) 100%),
+    url("/images/dining-private.jpg") center 40% / cover no-repeat;
+  box-shadow: 0 12px 28px rgba(26, 51, 42, 0.28), inset 0 0 0 1px var(--gold-soft);
+}
+.reports-body .hero-label { color: var(--gold); }

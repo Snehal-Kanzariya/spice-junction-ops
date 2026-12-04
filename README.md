@@ -15,7 +15,9 @@ To start fresh with all 28 tables set to Free, stop the app and run `npm run db:
 
 **Sample data for demos:** run `npm run db:demo`. You can run it while the app is open; refresh the page afterwards. It loads about 150 paid bills over the last 7 days, including a lunch trade and a 7–10 PM dinner rush, discounts, coupons and split bills. It also sets up a busy floor right now: seated tables with orders, a merged party at Tables 13 + 14, reservations, tables waiting to be cleaned, and a bill already started on Table 9. **It replaces all existing orders and bills.** The menu, coupons and table layout are kept. Every run produces the same demo.
 
-**Indoor 360° view:** the Indoor section on the Floor View sits on the restaurant photo (`public/images/indoor.png`) and has a look-around view of the dining room with a pin for each table. You can drag it, scroll the page, move the mouse to either edge, or use the arrow buttons. Hovering a table card turns the view to face that table, and tapping a pin opens the table. Animations are switched off on devices set to reduce motion.
+**360° dining views:** each dining area on the Floor View (Indoor, Patio, Private Dining) sits on its own photo and has a look-around view with a pin for each table. You can drag it, scroll the page, move the mouse to either edge, or use the arrow buttons. Hovering a table card turns the view to face that table, and tapping a pin opens the table. Animations are switched off on devices set to reduce motion.
+
+The dining photos are in `public/images/` and their settings are in `SECTION_LOOK` in `src/modules/tables/components/FloorView.tsx`. They are free Unsplash photos, credited in [`public/images/CREDITS.md`](public/images/CREDITS.md).
 
 Data lives in `data/spice-junction.db`. It is created and seeded automatically on first start.
 

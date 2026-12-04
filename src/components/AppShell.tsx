@@ -70,10 +70,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <div className="sb-foot">
           <div className="sb-tip">
-            <span className="sb-tip-art" aria-hidden>
-              🍛
+            <span className="sb-tip-photo" aria-hidden />
+            <span className="sb-tip-text">
+              <span className="sb-tip-title">Tonight&apos;s service</span>
+              Tap a table on the floor to seat guests, take orders and bill.
             </span>
-            <span>Tap a table on the floor to seat guests, take orders and bill.</span>
           </div>
         </div>
       </aside>
