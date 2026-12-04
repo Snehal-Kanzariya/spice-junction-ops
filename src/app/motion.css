@@ -1,0 +1,222 @@
+/* =====================================================================
+   Indoor 360° view, Indoor photo background, and animations.
+   Every animation is switched off for people who ask their device for
+   reduced motion (bottom of file).
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- Indoor section on the restaurant photo */
+.floor-section.section-indoor {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 22px; border-radius: 26px; box-shadow: var(--shadow-lift);
+}
+.floor-section.section-indoor::before,
+.floor-section.section-indoor::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.floor-section.section-indoor::before {
+  inset: -30px;
+  background: url("/images/indoor.png") center 62% / cover no-repeat;
+  filter: blur(3px) saturate(1.1);
+  animation: slowDrift 26s ease-in-out infinite alternate;
+}
+.floor-section.section-indoor::after {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 190, 110, 0.18), transparent 60%),
+    linear-gradient(180deg, rgba(12, 18, 15, 0.72) 0%, rgba(12, 18, 15, 0.86) 100%);
+}
+.section-indoor .section-title { color: #fbf3e6; }
+.section-indoor .section-sub { color: rgba(251, 243, 230, 0.75); }
+.section-indoor .merged-group { background: rgba(255, 247, 227, 0.94); }
+
+@keyframes slowDrift {
+  from { transform: scale(1.04) translate3d(-8px, 0, 0); }
+  to { transform: scale(1.12) translate3d(8px, -6px, 0); }
+}
+
+/* ---------------------------------------------------------------- 360° viewer */
+.pano {
+  position: relative; overflow: hidden; margin: 2px 0 20px;
+  border-radius: 20px; background: #0c100e;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  animation: fadeIn 0.6s ease both;
+}
+.pano:active { cursor: grabbing; }
+.pano-cyl { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.pano-panel { position: absolute; left: 50%; top: 50%; overflow: hidden; }
+.pano-photo { width: 100%; height: 100%; background-size: cover; background-position: center; }
+.pano-photo.mirrored { transform: scaleX(-1); }
+
+.pano-pin {
+  position: absolute; left: 50%; top: 50%; width: 150px; height: 100px;
+  margin-left: -75px; margin-top: -50px;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  background: none; border: 0; padding: 0; cursor: pointer; color: #fff;
+}
+.pin-dot {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--swatch); color: #fff; font-weight: 800; font-size: 21px;
+  border: 3px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 220ms ease;
+}
+.pano-pin.status-occupied .pin-dot { color: #2b1d00; animation: pinPulse 1.8s ease-out infinite; }
+.pin-label {
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+  background: rgba(12, 18, 15, 0.82); font-size: 12.5px; font-weight: 600;
+}
+.pin-stem { width: 2px; height: 14px; background: linear-gradient(rgba(255, 255, 255, 0.8), transparent); }
+.pano-pin.is-facing .pin-dot { transform: scale(1.2); box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.28), 0 8px 20px rgba(0, 0, 0, 0.5); }
+.pano-pin.is-facing .pin-label { background: var(--orange); }
+.pano-pin.is-selected .pin-dot { outline: 4px solid var(--orange); outline-offset: 3px; }
+.pano-pin.is-merged .pin-dot { border-style: dashed; }
+
+.pano-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0%, transparent 16%, transparent 84%, rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, transparent 24%, transparent 68%, rgba(0, 0, 0, 0.6) 100%);
+}
+.pano-top { position: absolute; top: 14px; left: 16px; display: flex; align-items: center; gap: 10px; color: #fff; pointer-events: none; }
+.pano-badge {
+  padding: 5px 12px; border-radius: 999px; background: var(--orange); font-weight: 800; font-size: 14px;
+  box-shadow: 0 4px 12px rgba(196, 80, 31, 0.45);
+}
+.pano-hint { font-size: 14px; font-weight: 500; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+.pano-arrow {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255, 253, 249, 0.92); color: var(--ink); font-size: 34px; line-height: 1; padding-bottom: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); transition: transform 150ms ease;
+}
+.pano-arrow:active { transform: translateY(-50%) scale(0.92); }
+.pano-arrow.left { left: 14px; }
+.pano-arrow.right { right: 14px; }
+.pano-facing {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; white-space: nowrap;
+  padding: 7px 7px 7px 18px; border-radius: 999px;
+  background: rgba(255, 253, 249, 0.96); color: var(--ink); font-size: 15px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  animation: fadeUp 0.35s ease both;
+}
+.pano-facing { max-width: calc(100% - 24px); }
+.pano-facing > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.facing-open { flex: 0 0 auto; }
+.facing-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--swatch); flex: 0 0 auto; }
+.facing-open { min-height: 46px; padding: 0 18px; font-size: 15px; box-shadow: none; }
+
+@keyframes pinPulse {
+  0% { box-shadow: 0 0 0 0 rgba(224, 154, 6, 0.65), 0 6px 16px rgba(0, 0, 0, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(224, 154, 6, 0), 0 6px 16px rgba(0, 0, 0, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(224, 154, 6, 0), 0 6px 16px rgba(0, 0, 0, 0.45); }
+}
+
+@media (max-width: 700px) {
+  .pano-hint { display: none; }
+  .pano-facing { font-size: 13px; padding-left: 12px; }
+  .pano-arrow { width: 48px; height: 48px; font-size: 28px; }
+  .floor-section.section-indoor { padding: 14px; }
+}
+
+/* ---------------------------------------------------------------- shared keyframes */
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } }
+@keyframes cardIn { from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.97); } }
+@keyframes pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgba(196, 80, 31, 0.55); }
+  100% { box-shadow: 0 0 0 14px rgba(196, 80, 31, 0); }
+}
+@keyframes sheetUp { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.98); } }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 24px); } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(2.2) rotate(-14deg); }
+  60% { opacity: 1; transform: scale(0.92) rotate(-4deg); }
+  100% { transform: scale(1) rotate(-4deg); }
+}
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(196, 80, 31, 0.6); }
+  80%, 100% { box-shadow: 0 0 0 10px rgba(196, 80, 31, 0); }
+}
+
+/* ---------------------------------------------------------------- floor */
+.table-card {
+  animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 22ms);
+  transition: transform 160ms ease, box-shadow 200ms ease;
+}
+@media (hover: hover) {
+  .table-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+}
+.table-card.is-changed { animation: pop 0.6s ease, ring 0.9s ease-out; }
+.live-dot {
+  position: absolute; top: 18px; right: 14px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--orange); animation: livePulse 1.6s ease-out infinite;
+}
+.is-selecting .live-dot { display: none; }
+.merged-group, .legend-item, .section-tabs { animation: fadeUp 0.45s ease backwards; }
+.legend-item:nth-child(2) { animation-delay: 60ms; }
+.legend-item:nth-child(3) { animation-delay: 120ms; }
+.legend-item:nth-child(4) { animation-delay: 180ms; }
+.merge-banner { animation: fadeUp 0.3s ease backwards; }
+.merge-bar { animation: fadeUp 0.3s ease backwards; }
+
+/* ---------------------------------------------------------------- sheets, toasts, buttons */
+.sheet-backdrop { animation: fadeIn 0.2s ease; }
+.sheet { animation: sheetUp 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.05); }
+.toast { animation: toastIn 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.1); }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+}
+
+/* ---------------------------------------------------------------- order screen */
+.menu-item { animation: cardIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.menu-item:nth-child(2) { animation-delay: 40ms; }
+.menu-item:nth-child(3) { animation-delay: 80ms; }
+.menu-item:nth-child(4) { animation-delay: 120ms; }
+.menu-item:nth-child(5) { animation-delay: 160ms; }
+.menu-item:nth-child(6) { animation-delay: 200ms; }
+.plate-art { transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@media (hover: hover) {
+  .menu-item:hover .plate-art { transform: rotate(-8deg) scale(1.06); }
+}
+.menu-item-main:active .plate-art { transform: scale(0.9); }
+.ms-qty { display: inline-block; animation: pop 0.35s ease; }
+.ticket-line { animation: fadeUp 0.3s ease backwards; }
+
+/* ---------------------------------------------------------------- bill */
+.paid-card { animation: fadeUp 0.4s ease backwards; }
+.paid-badge { animation: stamp 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
+
+/* ---------------------------------------------------------------- reports */
+.reports-body > * { animation: fadeUp 0.45s ease backwards; }
+.reports-body > *:nth-child(2) { animation-delay: 70ms; }
+.reports-body > *:nth-child(3) { animation-delay: 140ms; }
+.reports-body > *:nth-child(4) { animation-delay: 210ms; }
+.reports-body > *:nth-child(n + 5) { animation-delay: 280ms; }
+.summary-tiles .r-tile { animation: cardIn 0.45s ease backwards; }
+.summary-tiles .r-tile:nth-child(2) { animation-delay: 80ms; }
+.summary-tiles .r-tile:nth-child(3) { animation-delay: 160ms; }
+.summary-tiles .r-tile:nth-child(4) { animation-delay: 240ms; }
+.chart-bar {
+  transform-box: fill-box; transform-origin: 50% 100%;
+  animation: grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+.share-fill { transition: width 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); animation: growX 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; transform-origin: left; }
+@keyframes growX { from { transform: scaleX(0); } }
+
+/* Print views never animate */
+.invoice *, .day-report * { animation: none !important; }
+
+/* ---------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

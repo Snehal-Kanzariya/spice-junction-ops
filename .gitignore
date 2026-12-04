@@ -1,0 +1,14 @@
+# dependencies and build output
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# local database (created automatically on first start)
+data/*.db
+data/*.db-*
+
+# local settings, secrets and logs
+.claude/settings.local.json
+.env*
+*.log

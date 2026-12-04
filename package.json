@@ -1,0 +1,30 @@
+{
+  "name": "spice-junction-ops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Spice Junction Ops - restaurant operations app (Module 1: Table Management)",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "db:reset": "node scripts/reset-db.mjs",
+    "db:demo": "tsx scripts/demo-data.ts"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.6",
+    "@fontsource/playfair-display": "^5.2.6",
+    "better-sqlite3": "^12.4.1",
+    "next": "15.5",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.18.6",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.2"
+  }
+}
