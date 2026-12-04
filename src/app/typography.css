@@ -1,0 +1,197 @@
+/* =====================================================================
+   Standard type scale and sizing. Loaded last so it sets one consistent,
+   professional scale across every screen:
+     - one font family (Inter); the serif is kept only for the logo
+     - 15px body, 13px secondary, 11.5px labels
+     - headings 18 / 20 / 24px, key figures 22-32px
+     - controls stay touch friendly: at least 44px tall
+   ===================================================================== */
+
+:root { --serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+body { font-size: 15px; line-height: 1.5; }
+
+/* Headings */
+.tb-title, .section-title, .card-title, .detail-heading h1, .reports-title, .sheet-title,
+.ticket-head h2, .message-page h1, .r-message h2, .workspace-title, .inv-name {
+  font-family: var(--serif); font-weight: 700; letter-spacing: -0.01em;
+}
+.sb-name { font-family: "Playfair Display", Georgia, serif; font-size: 19px; }
+.tb-title { font-size: 18px; font-weight: 600; }
+.detail-heading h1, .reports-title { font-size: 24px; }
+.section-title { font-size: 20px; }
+.card-title, .ticket-head h2 { font-size: 17px; font-weight: 700; }
+.sheet-title { font-size: 20px; }
+.message-page h1, .r-message h2 { font-size: 20px; }
+.message-page p, .r-message p { font-size: 15px; }
+.workspace-title { font-size: 17px; }
+.section-sub, .detail-sub, .sheet-subtitle, .r-note, .ticket-sub { font-size: 13px; }
+.reports-period { font-size: 12px; }
+
+/* Small uppercase labels */
+.stat-label, .r-tile-label, .sheet-section-label, .party-label, .ticket-group-head, .hero-label,
+.bill-table th, .r-table th, .r-table thead th, .bill-table thead th {
+  font-size: 11.5px; letter-spacing: 0.06em;
+}
+
+/* ---------------------------------------------------------------- controls */
+.btn { font-size: 14px; min-height: 44px; padding: 0 20px; gap: 6px; }
+.btn-lg { font-size: 14px; min-height: 46px; }
+.btn-xl { font-size: 15px; min-height: 50px; padding: 0 22px; }
+.seg-btn { font-size: 13.5px; min-height: 40px; }
+.segmented { padding: 4px; gap: 4px; }
+.section-tab { min-height: 48px; min-width: 116px; font-size: 14px; padding: 4px 16px; }
+.section-tab .tab-count { font-size: 12px; }
+.legend-item { font-size: 13.5px; padding: 7px 14px; gap: 8px; }
+.legend-item strong { font-size: 15px; }
+.legend-swatch { width: 10px; height: 10px; }
+.tb-menu { width: 44px; height: 44px; padding: 0 12px; }
+.tb-time { font-size: 15px; }
+.tb-date { font-size: 12px; }
+.tb-avatar { width: 40px; height: 40px; font-size: 13px; }
+.topbar { min-height: 64px; }
+.sb-link { min-height: 46px; font-size: 14.5px; gap: 12px; }
+.sb-logo { width: 42px; height: 42px; }
+.sb-tip { font-size: 12.5px; }
+.sb-tip-art { font-size: 30px; }
+.date-field { min-height: 48px; font-size: 14px; }
+.date-field input { font-size: 14px; min-height: 40px; }
+.big-input { min-height: 48px; }
+.big-input input, .input-affix { font-size: 17px; }
+.toast { font-size: 14px; padding: 12px 20px; }
+.status-pill { font-size: 11.5px; padding: 3px 10px; }
+
+/* ---------------------------------------------------------------- floor */
+.table-grid { gap: 12px; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.table-card { min-height: 124px; padding: 16px 14px 12px; }
+.table-number { font-size: 30px; }
+.table-seats { font-size: 13px; }
+.table-status { font-size: 11px; padding: 3px 9px; margin-top: 6px; }
+.table-meta { font-size: 12.5px; }
+.table-card.in-group { min-height: 108px; }
+.select-check { width: 30px; height: 30px; font-size: 16px; top: 12px; right: 10px; }
+.live-dot { top: 16px; width: 10px; height: 10px; }
+.merged-label { font-size: 15px; }
+.merged-meta { font-size: 13px; }
+.merged-badge { font-size: 11px; }
+.merge-banner { font-size: 14px; padding: 12px 16px; }
+.merge-bar-info { font-size: 14px; }
+.floor-toolbar { margin-bottom: 12px; }
+.legend { margin-bottom: 16px; gap: 8px; }
+
+/* Sheets and party size */
+.sheet { max-width: 520px; }
+.sheet-head { padding: 16px 20px 12px; }
+.sheet-body { padding: 16px 20px 20px; gap: 16px; }
+.sheet-close { min-height: 40px; }
+.sheet-note { font-size: 14.5px; }
+.stepper-btn { width: 56px; min-height: 56px; font-size: 26px; }
+.stepper-value { font-size: 34px; }
+.stepper-unit { font-size: 14px; }
+.quick-pick { min-height: 44px; font-size: 15px; }
+.quick-picks { grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); }
+.party-hint { font-size: 12.5px; }
+
+/* Table detail */
+.stat { padding: 14px 16px; }
+.stat-value { font-size: 20px; margin-top: 2px; }
+.detail-closed { font-size: 15px; padding: 16px; }
+.detail-top { gap: 14px; }
+
+/* ---------------------------------------------------------------- order screen */
+.target-btn { min-height: 40px; font-size: 13.5px; padding: 0 14px; }
+.target-label { font-size: 13.5px; }
+.category-tab { min-height: 56px; padding: 6px 14px 6px 8px; gap: 10px; border-radius: 14px; }
+.cat-art { width: 40px; height: 40px; font-size: 22px; border-radius: 10px; }
+.cat-name { font-size: 14px; }
+.cat-count { font-size: 12px; }
+
+.menu-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; }
+.menu-plate { height: 96px; margin-bottom: 6px; }
+.plate-art { width: 68px; height: 68px; font-size: 34px; box-shadow: 0 4px 10px rgba(74, 52, 28, 0.14), inset 0 0 0 5px #f6efe3; }
+.menu-item-cat { font-size: 12px; padding: 0 12px; }
+.menu-item-name { font-size: 14.5px; font-weight: 600; padding: 0 12px; min-height: 2.5em; }
+/* Price and stepper always fit: they wrap onto two rows on narrow cards */
+.menu-item-foot { flex-wrap: wrap; row-gap: 6px; padding: 6px 10px 10px 12px; }
+.menu-item-price { font-size: 15px; font-weight: 700; }
+.menu-stepper { margin-left: auto; gap: 4px; }
+.ms-btn { width: 38px; height: 38px; font-size: 18px; }
+.ms-qty { min-width: 20px; font-size: 14px; }
+
+.ticket-head { padding: 12px 16px; }
+.ticket-body { padding: 6px 16px; }
+.ticket-foot { padding: 12px 16px 16px; gap: 8px; }
+.ticket-count { font-size: 12px; }
+.ticket-line { padding: 4px 0; }
+.ticket-line-name { font-size: 14px; font-weight: 600; }
+.ticket-line-price { font-size: 13.5px; }
+.ticket-empty { font-size: 14px; }
+.qty-btn { width: 38px; height: 38px; font-size: 18px; }
+.qty-value { font-size: 15px; min-width: 24px; }
+.ticket-total { font-size: 15px; }
+.ticket-total strong { font-size: 20px; }
+.ticket-total.sub { font-size: 12.5px; }
+.line-table { font-size: 11px; }
+
+/* ---------------------------------------------------------------- bill */
+.card { padding: 18px; gap: 12px; }
+.bill-table { font-size: 14px; }
+.bill-table td { padding: 10px 10px; }
+.bill-table .grand-row td { font-size: 19px; }
+.bill-table .table-subhead td { font-size: 11.5px; }
+.coupon { min-height: 48px; padding: 6px 12px; gap: 10px; }
+.coupon-code { font-size: 14px; }
+.coupon-desc { font-size: 12.5px; }
+.applied-note, .ok-note, .warn-note, .hint-note { font-size: 13.5px; }
+.guest-stepper { font-size: 14px; }
+.guest-stepper strong { font-size: 22px; }
+.qty-big { width: 44px; min-height: 44px; font-size: 22px; }
+.guest-total-head { font-size: 15px; }
+.guest-total-items { font-size: 12.5px; }
+.guest-btn { width: 40px; height: 40px; font-size: 15px; }
+.assign-name { font-size: 14px; }
+.assign-meta, .assign-label { font-size: 12px; }
+.pay-who { font-size: 15px; }
+.paid-badge { font-size: 16px; }
+.paid-row { font-size: 14.5px; }
+.paid-line { font-size: 13.5px; }
+.pay-method svg { width: 18px; height: 18px; }
+
+/* ---------------------------------------------------------------- reports */
+.hero-value { font-size: 32px; }
+.summary-hero { padding: 16px 18px; }
+.r-tile { padding: 12px 14px; }
+.r-tile-value { font-size: 20px; }
+.statement { font-size: 14.5px; }
+.statement td { padding: 8px 4px; }
+.statement .total td { font-size: 17px; }
+.pay-mode-head, .pay-mode-total { font-size: 15px; }
+.pay-mode-meta { font-size: 12.5px; }
+.share-track { height: 8px; }
+.r-table { font-size: 14px; }
+.r-table td { padding: 10px 10px; }
+.r-sub { font-size: 12px; }
+.r-empty-note { font-size: 14px; }
+.slow-item { padding: 8px 12px; font-size: 14px; }
+.sp-name { font-size: 15px; }
+.sp-net { font-size: 22px; }
+.sp-stats { font-size: 13.5px; }
+.rush-callout { font-size: 14px; }
+.rush-swatch { width: 12px; height: 12px; }
+.figures summary { min-height: 40px; font-size: 13.5px; }
+.loading { font-size: 15px; }
+
+/* Indoor 360 view */
+.pano-hint { font-size: 12.5px; }
+.pano-badge { font-size: 12px; }
+.pin-dot { width: 46px; height: 46px; font-size: 17px; }
+.pin-label { font-size: 11.5px; }
+.pano-facing { font-size: 13.5px; }
+.facing-open { min-height: 40px; font-size: 13.5px; }
+.pano-arrow { width: 46px; height: 46px; font-size: 26px; }
+
+/* Printouts keep their own compact sizes */
+.invoice { font-size: 14px; }
+.invoice .inv-name { font-family: "Playfair Display", Georgia, serif; font-size: 26px; }
+.invoice .bill-table { font-size: 14px; }
+.invoice .bill-table .grand-row td { font-size: 17px; }

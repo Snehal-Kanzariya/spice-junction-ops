@@ -13,6 +13,7 @@ import "./billing.css";
 import "./reports.css";
 import "./theme.css";
 import "./motion.css";
+import "./typography.css";
 
 export const metadata: Metadata = {
   title: "Spice Junction Ops",
